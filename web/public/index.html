@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <title>Card Test Console</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Card Test Console</h1>
+    <span class="who" id="who"></span>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-terminal" aria-controls="panel-terminal" aria-selected="true">Card reader</button>
+    <button role="tab" id="tab-online" aria-controls="panel-online" aria-selected="false">Online cards</button>
+  </nav>
+
+  <main>
+    <section id="panel-terminal" role="tabpanel" aria-labelledby="tab-terminal">
+      <label class="field">
+        <span>Reader</span>
+        <select id="reader"></select>
+      </label>
+
+      <div class="card" id="state" aria-live="polite">
+        <p class="muted">Loading readers...</p>
+      </div>
+
+      <div id="sim-controls" hidden>
+        <h2>Choose the outcome</h2>
+        <div class="grid" id="buttons"></div>
+        <button class="link danger" id="cancel" type="button">Cancel the waiting payment</button>
+      </div>
+
+      <div id="phys-help" hidden>
+        <h2>Physical reader: the amount decides</h2>
+        <p class="muted">Tap Stripe's physical test card. The last two digits of the amount set the outcome. A real bank card does not work in the sandbox.</p>
+        <table class="table" id="endings"></table>
+      </div>
+
+      <h2>Recent results</h2>
+      <ul class="results" id="results"><li class="muted">Loading...</li></ul>
+    </section>
+
+    <section id="panel-online" role="tabpanel" aria-labelledby="tab-online" hidden>
+      <p class="muted">For Payment Links and online checkout pages in the sandbox. Tap a number to copy it.</p>
+      <ul class="rules" id="rules"></ul>
+      <div id="online"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <dialog id="confirm">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="row">
+        <button value="no" class="secondary">Keep it</button>
+        <button value="yes" class="bad" id="confirm-yes"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

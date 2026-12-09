@@ -1,0 +1,20 @@
+# Cloudflare Worker for the tester console. Deploy: pnpm web:deploy
+name = "card-test-console"
+main = "web/worker.ts"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+# Static page. The Worker runs first on every request so it can check the login
+# and add the noindex and security headers to the page too.
+[assets]
+directory = "./web/public"
+binding = "ASSETS"
+run_worker_first = true
+
+[vars]
+# Fill in after creating the Access application (see README, "Tester console").
+ACCESS_TEAM_DOMAIN = "<fill-in>"
+ACCESS_AUD = "<fill-in>"
+
+# STRIPE_API_KEY is a secret: pnpm wrangler secret put STRIPE_API_KEY

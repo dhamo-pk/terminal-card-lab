@@ -1,0 +1,53 @@
+{
+  "name": "terminal-card-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Drive a Stripe Terminal reader (simulated or physical, sandbox only) through approved, declined, expired and other card outcomes and report pass/fail.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "tcl": "./src/cli.ts"
+  },
+  "scripts": {
+    "tcl": "node --env-file-if-exists=.env src/cli.ts",
+    "lab-setup": "node --env-file-if-exists=.env src/cli.ts setup",
+    "readers": "node --env-file-if-exists=.env src/cli.ts readers",
+    "scenarios": "node --env-file-if-exists=.env src/cli.ts scenarios",
+    "watch": "node --env-file-if-exists=.env src/cli.ts watch",
+    "approve": "node --env-file-if-exists=.env src/cli.ts present approved",
+    "decline": "node --env-file-if-exists=.env src/cli.ts present declined",
+    "expired": "node --env-file-if-exists=.env src/cli.ts present expired",
+    "insufficient-funds": "node --env-file-if-exists=.env src/cli.ts present insufficient_funds",
+    "lost-card": "node --env-file-if-exists=.env src/cli.ts present lost_card",
+    "stolen-card": "node --env-file-if-exists=.env src/cli.ts present stolen_card",
+    "processing-error": "node --env-file-if-exists=.env src/cli.ts present processing_error",
+    "offline-pin": "node --env-file-if-exists=.env src/cli.ts present offline_pin",
+    "online-pin": "node --env-file-if-exists=.env src/cli.ts present online_pin",
+    "refund-fail": "node --env-file-if-exists=.env src/cli.ts present refund_fail",
+    "refund": "node --env-file-if-exists=.env src/cli.ts refund",
+    "suite:simulated": "node --env-file-if-exists=.env src/cli.ts run --set simulated",
+    "suite:physical": "node --env-file-if-exists=.env src/cli.ts run --set physical",
+    "suite:physical-auto": "node --env-file-if-exists=.env src/cli.ts run --set physical_auto",
+    "test": "node --test 'test/*.test.ts'",
+    "typecheck": "tsc --noEmit",
+    "web:dev": "node --env-file-if-exists=.env web/dev.ts",
+    "web:deploy": "wrangler deploy",
+    "web:logs": "wrangler tail"
+  },
+  "dependencies": {
+    "stripe": "^22.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.151.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
+  }
+}
